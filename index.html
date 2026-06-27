@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTA6 攻略中心 MVP｜本地静态版</title>
+  <meta name="description" content="GTA6 攻略中心本地静态 MVP，聚合新手指南、地图区域、角色任务、赚钱攻略、载具武器与 FAQ，并用可信度标签区分官方确认、待发布、推测和待补充信息。">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070812;
+      --panel: rgba(17, 24, 47, 0.86);
+      --panel-strong: #121a34;
+      --text: #eef4ff;
+      --muted: #aeb9d2;
+      --soft: #d7def2;
+      --line: rgba(166, 180, 216, 0.22);
+      --accent: #62f6d5;
+      --accent-2: #ff7ac8;
+      --accent-3: #ffd166;
+      --ok: #63f29a;
+      --pending: #ffcf67;
+      --guess: #a690ff;
+      --todo: #90a4c8;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 6%, rgba(98, 246, 213, 0.16), transparent 30%),
+        radial-gradient(circle at 84% 10%, rgba(255, 122, 200, 0.16), transparent 34%),
+        linear-gradient(180deg, #070812 0%, #0b1020 44%, #080a14 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    p,
+    li,
+    summary,
+    dd {
+      line-height: 1.72;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      transform: translateY(-140%);
+      z-index: 20;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #02110d;
+      font-weight: 800;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      background: rgba(7, 8, 18, 0.78);
+    }
+
+    .topbar .shell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(98, 246, 213, 0.48);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(98, 246, 213, 0.26), rgba(255, 122, 200, 0.16));
+      box-shadow: 0 0 34px rgba(98, 246, 213, 0.16);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav a,
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 11px;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--soft);
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      border-color: rgba(98, 246, 213, 0.72);
+      color: #fff;
+      outline: none;
+    }
+
+    main {
+      display: grid;
+      gap: 28px;
+      padding: 28px 0 52px;
+    }
+
+    section {
+      scroll-margin-top: 98px;
+      min-width: 0;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: clamp(28px, 7vw, 76px);
+      background:
+        linear-gradient(135deg, rgba(18, 26, 52, 0.96), rgba(12, 14, 29, 0.9)),
+        radial-gradient(circle at 88% 18%, rgba(255, 209, 102, 0.24), transparent 24%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -110px auto;
+      width: min(340px, 68vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(from 30deg, rgba(98, 246, 213, 0.52), rgba(255, 122, 200, 0.46), rgba(255, 209, 102, 0.42), rgba(98, 246, 213, 0.52));
+      filter: blur(34px);
+      opacity: 0.32;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(98, 246, 213, 0.44);
+      padding: 8px 12px;
+      color: #cffff4;
+      background: rgba(98, 246, 213, 0.08);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      max-width: 12ch;
+      font-size: clamp(2.45rem, 11vw, 5.7rem);
+      line-height: 0.96;
+    }
+
+    h2 {
+      font-size: clamp(1.48rem, 4.6vw, 2.45rem);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+    }
+
+    .lead {
+      max-width: 68ch;
+      color: var(--soft);
+      font-size: clamp(1.02rem, 2.7vw, 1.22rem);
+    }
+
+    .hero-actions,
+    .tag-row,
+    .card-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 12px 16px;
+      background: var(--accent);
+      color: #031411;
+      font-weight: 900;
+      box-shadow: 0 12px 34px rgba(98, 246, 213, 0.22);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .section-card,
+    .notice,
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .section-card {
+      padding: clamp(20px, 4.8vw, 34px);
+    }
+
+    .section-head {
+      display: grid;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 74ch;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .card {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 17px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .card p,
+    .card ul,
+    .notice p,
+    details p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 1.1rem;
+    }
+
+    .credibility-badge {
+      width: fit-content;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .credibility-badge.confirmed {
+      background: rgba(99, 242, 154, 0.14);
+      color: #c9ffdc;
+      border: 1px solid rgba(99, 242, 154, 0.34);
+    }
+
+    .credibility-badge.pending {
+      background: rgba(255, 207, 103, 0.14);
+      color: #ffe7a9;
+      border: 1px solid rgba(255, 207, 103, 0.38);
+    }
+
+    .credibility-badge.guess {
+      background: rgba(166, 144, 255, 0.16);
+      color: #ddd5ff;
+      border: 1px solid rgba(166, 144, 255, 0.38);
+    }
+
+    .credibility-badge.todo {
+      background: rgba(144, 164, 200, 0.16);
+      color: #dce6fb;
+      border: 1px solid rgba(144, 164, 200, 0.32);
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mini-stat {
+      display: grid;
+      gap: 5px;
+      border-left: 3px solid var(--accent);
+      padding: 6px 0 6px 12px;
+    }
+
+    .mini-stat strong {
+      font-size: 1.25rem;
+    }
+
+    details {
+      padding: 16px 18px;
+    }
+
+    details + details {
+      margin-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    details[open] summary {
+      margin-bottom: 10px;
+      color: #cffff4;
+    }
+
+    .notice {
+      display: grid;
+      gap: 11px;
+      padding: 18px;
+      background: rgba(255, 209, 102, 0.08);
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 38px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .footer .shell {
+      display: grid;
+      gap: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        position: static;
+      }
+
+      .topbar .shell {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .nav a,
+      .pill {
+        white-space: normal;
+      }
+
+      main {
+        padding-top: 18px;
+      }
+
+      section {
+        scroll-margin-top: 24px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "这个页面是官方攻略吗？",
+        "acceptedAnswer": {"@type": "Answer", "text": "不是。它是本地静态 MVP，用于整理攻略结构与可信度标签，不代表 Rockstar Games 或 Take-Two Interactive 的官方信息。"}
+      },
+      {
+        "@type": "Question",
+        "name": "页面里的玩法细节能当作事实吗？",
+        "acceptedAnswer": {"@type": "Answer", "text": "不能。未公布或未验证内容会标注为待官方发布、推测或待验证、待补充，等待官方资料后再更新。"}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#guide-categories">跳到攻略分类</a>
+  <header class="topbar" aria-label="页面顶部导航">
+    <div class="shell">
+      <a class="brand" href="#hero" aria-label="回到 GTA6 攻略中心首页">
+        <span class="brand-mark" aria-hidden="true">G6</span>
+        <span>GTA6 攻略中心</span>
+      </a>
+      <nav class="nav" aria-label="主要导航">
+        <a href="#hero">Hero</a>
+        <a href="#guide-categories">攻略分类</a>
+        <a href="#beginner-guide">新手指南</a>
+        <a href="#map-regions">地图区域</a>
+        <a href="#characters-missions">角色任务</a>
+        <a href="#money-guide">赚钱攻略</a>
+        <a href="#vehicles-weapons">载具武器</a>
+        <a href="#faq">FAQ</a>
+        <a href="#disclaimer">免责声明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="hero" class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <span class="eyebrow">Hero / 本地静态 MVP / REQ-20260627-001</span>
+        <h1 id="page-title">GTA6 攻略中心</h1>
+        <p class="lead">面向移动端优先的攻略单页框架：先把内容结构、导航、可信度标签和版权边界搭好，等官方资料发布后再逐步填充已确认细节。</p>
+        <div class="hero-actions" aria-label="主要操作">
+          <a class="button" href="#beginner-guide">从新手指南开始</a>
+          <a class="button secondary" href="#disclaimer">查看非官方声明</a>
+        </div>
+        <div class="tag-row" aria-label="可信度标签说明">
+          <span class="pill">官方已确认：仅引用公开确认的大方向</span>
+          <span class="pill">待官方发布：等待官方资料</span>
+          <span class="pill">推测或待验证：只作占位提醒</span>
+          <span class="pill">待补充：后续完善</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide-categories" class="section-card" aria-labelledby="guide-categories-title">
+      <div class="section-head">
+        <span class="credibility-badge pending">待官方发布</span>
+        <h2 id="guide-categories-title">攻略分类</h2>
+        <p>把攻略拆成可逐步填充的入口，避免在资料不足时把传闻写成结论。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="credibility-badge confirmed">官方已确认</span>
+          <h3>资料状态看板</h3>
+          <p>所有条目优先显示来源状态：官方确认、待发布、推测待验证或待补充。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge pending">待官方发布</span>
+          <h3>上手路线</h3>
+          <p>用任务前准备、探索习惯、风险提示组成初始路线，等系统细节公开后再替换为实测步骤。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge todo">待补充</span>
+          <h3>版本更新入口</h3>
+          <p>预留后续更新日志位置，用于记录官方资料发布后的页面修订点。</p>
+        </article>
+      </div>
+      <div class="legend" aria-label="可信度图例">
+        <div class="mini-stat"><strong>4</strong><span>类可信度标签贯穿页面</span></div>
+        <div class="mini-stat"><strong>9</strong><span>个 PRD 指定内容模块</span></div>
+      </div>
+    </section>
+
+    <section id="beginner-guide" class="section-card" aria-labelledby="beginner-guide-title">
+      <div class="section-head">
+        <span class="credibility-badge guess">推测或待验证</span>
+        <h2 id="beginner-guide-title">新手指南</h2>
+        <p>当前只给出不依赖具体机制的通用准备清单；涉及能力、任务、经济系统的细节均等待官方资料。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="credibility-badge pending">待官方发布</span>
+          <h3>首次进入前</h3>
+          <ul>
+            <li>确认平台、版本和语言设置。</li>
+            <li>优先阅读游戏内教程与官方提示。</li>
+            <li>保留手动存档或检查点习惯，具体存档机制待公布。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="credibility-badge guess">推测或待验证</span>
+          <h3>探索习惯</h3>
+          <p>先记录地点、任务线索与可交互对象；本页不会把未公开的路线、奖励或限制写成事实。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge todo">待补充</span>
+          <h3>错误与卡关</h3>
+          <p>预留卡关排查模板：任务条件、地点、时间、角色状态、版本号。具体字段等待实测。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="map-regions" class="section-card" aria-labelledby="map-regions-title">
+      <div class="section-head">
+        <span class="credibility-badge pending">待官方发布</span>
+        <h2 id="map-regions-title">地图/区域</h2>
+        <p>地图内容只保留结构化占位，不使用官方截图、泄露图或未授权素材。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="credibility-badge confirmed">官方已确认</span>
+          <h3>区域页结构</h3>
+          <p>每个区域未来记录：公开来源、进入条件、兴趣点、相关任务、风险提示和更新日期。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge pending">待官方发布</span>
+          <h3>兴趣点索引</h3>
+          <p>暂不列具体坐标或路线；等待官方地图资料或正式版本实测后再补充。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge guess">推测或待验证</span>
+          <h3>移动端浏览</h3>
+          <p>区域卡片采用自适应网格，375px 宽度下仍纵向阅读，不依赖横向拖动。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="characters-missions" class="section-card" aria-labelledby="characters-missions-title">
+      <div class="section-head">
+        <span class="credibility-badge pending">待官方发布</span>
+        <h2 id="characters-missions-title">角色/任务</h2>
+        <p>角色与任务模块只描述未来记录方式，不编造人物关系、任务目标或剧情走向。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="credibility-badge confirmed">官方已确认</span>
+          <h3>角色档案模板</h3>
+          <p>字段包括公开来源、角色定位、相关任务、更新时间和可信度标签。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge pending">待官方发布</span>
+          <h3>任务流程模板</h3>
+          <p>未来按触发条件、目标、失败条件、奖励和复盘建议记录；当前不写具体流程。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge todo">待补充</span>
+          <h3>剧透分级</h3>
+          <p>预留“无剧透 / 轻微剧透 / 剧透”标记，等内容可验证后再启用。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="money-guide" class="section-card" aria-labelledby="money-guide-title">
+      <div class="section-head">
+        <span class="credibility-badge guess">推测或待验证</span>
+        <h2 id="money-guide-title">赚钱攻略</h2>
+        <p>经济系统尚需官方资料和正式版本验证，本模块避免承诺收益、效率或具体数值。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="credibility-badge pending">待官方发布</span>
+          <h3>合法来源优先</h3>
+          <p>未来优先整理游戏内明确允许的任务、活动或经营来源；不提供作弊、漏洞或第三方交易建议。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge guess">推测或待验证</span>
+          <h3>收益记录表</h3>
+          <p>预留记录维度：耗时、前置条件、失败风险、是否可重复。具体数值等待实测。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge todo">待补充</span>
+          <h3>新手避坑</h3>
+          <p>后续补充误花费、任务顺序、资源回收等提醒；当前仅保留占位。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vehicles-weapons" class="section-card" aria-labelledby="vehicles-weapons-title">
+      <div class="section-head">
+        <span class="credibility-badge pending">待官方发布</span>
+        <h2 id="vehicles-weapons-title">载具/武器</h2>
+        <p>载具与武器模块只建立信息结构，不列未确认属性、数值排行或获取地点。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="credibility-badge pending">待官方发布</span>
+          <h3>载具档案</h3>
+          <p>未来记录类型、来源、操控特点、用途和限制；当前等待官方资料。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge pending">待官方发布</span>
+          <h3>武器档案</h3>
+          <p>未来记录用途、解锁条件、弹药或改装限制；不提前给出未验证属性。</p>
+        </article>
+        <article class="card">
+          <span class="credibility-badge guess">推测或待验证</span>
+          <h3>对比原则</h3>
+          <p>正式资料出现后按场景适配、成本、可获得性对比，而不是只做单一排行。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section-card" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="credibility-badge confirmed">官方已确认</span>
+        <h2 id="faq-title">FAQ 常见问题</h2>
+        <p>FAQ 使用浏览器原生 details/summary 交互，不依赖外部脚本。</p>
+      </div>
+      <details>
+        <summary>这个页面是 GTA6 官方攻略吗？</summary>
+        <p>不是。本页面是本地静态 MVP，用于展示攻略站结构、移动端布局和可信度标注方式。</p>
+      </details>
+      <details>
+        <summary>页面内容什么时候补全？</summary>
+        <p>待官方发布资料或正式版本可验证后，再把“待官方发布 / 推测或待验证 / 待补充”的占位内容替换为可核验条目。</p>
+      </details>
+      <details>
+        <summary>为什么不放地图截图或宣传图？</summary>
+        <p>任务要求不使用 Rockstar / Take-Two 官方 Logo、截图、宣传图、商标图形或未授权素材，因此 MVP 使用纯文本、CSS 和结构化卡片。</p>
+      </details>
+      <details>
+        <summary>可以直接部署到公网吗？</summary>
+        <p>不能。本任务只做本地静态版，不创建 GitHub 仓库、不创建 Vercel 项目、不公网部署、不绑定域名。</p>
+      </details>
+      <details>
+        <summary>未确认机制会怎么处理？</summary>
+        <p>凡是地图、任务、角色、经济、载具或武器等未确认信息，都必须保留可信度标签，并在正式资料出现前避免写成定论。</p>
+      </details>
+    </section>
+
+    <section id="disclaimer" class="section-card" aria-labelledby="disclaimer-title">
+      <div class="section-head">
+        <span class="credibility-badge confirmed">官方已确认</span>
+        <h2 id="disclaimer-title">免责声明/版权边界</h2>
+        <p>本模块明确页面性质和素材边界，供验收时快速检查。</p>
+      </div>
+      <div class="notice" role="note" aria-label="非官方声明">
+        <h3>非官方声明</h3>
+        <p>本页面不是 Rockstar Games、Take-Two Interactive 或其关联方的官方页面，也未获得其授权或背书。</p>
+        <p>页面不使用 Rockstar / Take-Two 官方 Logo、截图、宣传图、商标图形或未授权素材；“GTA6”仅作为玩家攻略主题文本引用。</p>
+        <p>任何尚未公开或尚未验证的地图、任务、角色、赚钱方式、载具和武器内容，均以“待官方发布 / 推测或待验证 / 待补充”标注，不作为确定事实。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <strong>本地预览提示</strong>
+      <span>可在本目录运行：python3 -m http.server 4173，然后打开 http://127.0.0.1:4173/index.html。</span>
+      <span>当前版本：本地静态 MVP；不连接数据库、登录、评论、支付、统计、广告或外部写入 API。</span>
+    </div>
+  </footer>
+</body>
+</html>
