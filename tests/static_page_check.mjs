@@ -111,3 +111,11 @@ test('FAQ and legal boundary are explicit and usable without external assets', (
     .filter((value) => /^(?:https?:)?\/\//i.test(value));
   assert.deepEqual(externalAssetAttrs, [], 'static MVP must not depend on external images, fonts, scripts, or stylesheets');
 });
+
+test('static page provides a root favicon to avoid default browser favicon 404', () => {
+  const faviconPath = path.join(root, 'favicon.ico');
+  assert.ok(fs.existsSync(faviconPath), 'favicon.ico must exist at the project root so /favicon.ico returns 200');
+  const favicon = fs.readFileSync(faviconPath);
+  assert.ok(favicon.length > 0, 'favicon.ico must not be empty');
+  assert.deepEqual([...favicon.subarray(0, 4)], [0, 0, 1, 0], 'favicon.ico must use the ICO file header');
+});
